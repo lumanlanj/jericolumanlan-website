@@ -7,6 +7,8 @@ import Hero from "@/components/Hero";
 import ActivityTicker from "@/components/ActivityTicker";
 import CarlDemo from "@/components/CarlDemo";
 import MahtaDemo from "@/components/MahtaDemo";
+import ClaudeBarDemo from "@/components/ClaudeBarDemo";
+import SiteBarDemo from "@/components/SiteBarDemo";
 import RevealController from "@/components/RevealController";
 import SectionIndex from "@/components/SectionIndex";
 
@@ -120,6 +122,32 @@ export default async function Home() {
               </div>
             </div>
           </div>
+
+          {/* Menu-bar tools — compact twin row under the featured demos */}
+          <div className="lab-group reveal">
+            <div className="lab-group-hd">
+              <p className="lab-group-eyebrow"><span className="ws-dot ws-live" aria-hidden="true"></span>Menu-bar tools · Shipped</p>
+              <p className="lab-group-lede">Native glances I keep open while I work — cost for Claude Code, engagement for this site.</p>
+            </div>
+            <div className="mbar-tools">
+              <article className="mbar-tool">
+                <div className="mbar-tool-copy">
+                  <h3 className="work-title">ClaudeBar</h3>
+                  <p className="work-desc">I instrument how I build — menu-bar Claude Code cost and plan usage, accurate to the token.</p>
+                </div>
+                <ClaudeBarDemo />
+              </article>
+              <article className="mbar-tool">
+                <div className="mbar-tool-copy">
+                  <h3 className="work-title">SiteBar</h3>
+                  <p className="work-desc">Built the analytics surface I wish Vercel exposed — then wired this site to feed it.</p>
+                </div>
+                <SiteBarDemo />
+              </article>
+            </div>
+          </div>
+
+          <a className="lab-all-projects reveal" href="/projects">All projects <span aria-hidden="true">→</span></a>
 
           {/* GitHub — tinkering in public */}
           <div className="tinker reveal">
