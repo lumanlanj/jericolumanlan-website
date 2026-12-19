@@ -8,7 +8,7 @@ highlights:
   - "Spins up throwaway mini-apps from a plain conversation"
   - "Production-grade for an agent: self-heals when it crashes and pings me on Telegram if anything's down"
 status: live
-order: 1
+order: 3
 date: 2026-05-26
 ---
 

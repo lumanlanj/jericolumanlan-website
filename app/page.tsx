@@ -94,6 +94,22 @@ export default async function Home() {
           <p className="section-lede reveal">Agents and tools I build for myself and actually use day to day &mdash; where I keep my craft sharp and test what AI products should feel like.</p>
           <div className="work-list">
             <div>
+              <div className="work-item work-item--featured work-item--mahta">
+                <div className="work-copy reveal">
+                  <span className="work-status"><span className="ws-dot ws-prog" aria-hidden="true"></span>In progress · 2026</span>
+                  <h3 className="work-title">Competitive Analysis Agent</h3>
+                  <p className="work-desc">Built for product managers preparing stakeholder alignment decks and roadmap debates. Give it a competitor and a strategic question, plus optional context on your own product area. It runs a live teardown of the competitor&rsquo;s user experience &mdash; capturing what works and what breaks in the real product flow &mdash; pairs that with voice-of-market pros and cons from Reddit, forums, and reviews, and returns concrete product moves. Filter the insights through leadership&rsquo;s current priority &mdash; growing revenue, saving costs, or both &mdash; so the research is ready for the roadmap.</p>
+                  <ul className="work-highlights">
+                    <li>Live teardown of the competitor&rsquo;s user experience: what works and what breaks in the real product flow</li>
+                    <li>Voice-of-market pros and cons from Reddit, forums, and reviews</li>
+                    <li>Insights filtered by leadership&rsquo;s priority: growing revenue, saving costs, or both</li>
+                  </ul>
+                  <a className="work-cta" href="https://eyes-v1-jade.vercel.app" target="_blank" rel="noopener">Visit Competitive Analysis Agent <span className="cta-arrow" aria-hidden="true">↗</span></a>
+                </div>
+                <MahtaDemo />
+              </div>
+            </div>
+            <div>
               <div className="work-item work-item--featured">
                 <div className="work-copy reveal">
                   <span className="work-status"><span className="ws-dot ws-live" aria-hidden="true"></span>Shipped · 2026</span>
@@ -108,17 +124,6 @@ export default async function Home() {
                   </ul>
                 </div>
                 <CarlDemo />
-              </div>
-            </div>
-            <div>
-              <div className="work-item work-item--featured work-item--mahta">
-                <div className="work-copy reveal">
-                  <span className="work-status"><span className="ws-dot ws-prog" aria-hidden="true"></span>In progress · 2026</span>
-                  <h3 className="work-title">Competitive Analysis Agent</h3>
-                  <p className="work-desc">AI competitive analysis agent for product managers — turns a company and a strategic question into live user experience captures, voice-of-market pros and cons, and actionable product moves.</p>
-                  <a className="work-cta" href="https://eyes-v1-jade.vercel.app" target="_blank" rel="noopener">Visit Competitive Analysis Agent <span className="cta-arrow" aria-hidden="true">↗</span></a>
-                </div>
-                <MahtaDemo />
               </div>
             </div>
           </div>
