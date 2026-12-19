@@ -2,7 +2,7 @@ import IcosahedronCanvas from "@/components/IcosahedronCanvas";
 
 /**
  * Split hero — identity + impact on the first screen (merges the old About bio
- * and Proof stats band). Left column: name/role, three-paragraph bio, and a
+ * and Proof stats band). Left column: name/role, two-paragraph bio, and a
  * Now / Previously / Based spec list. Right column: a credibility panel of four
  * impact stats that count up on load. The signature WebGL orb is dimmed to an
  * ambient background; a CSS radial gradient is the fallback. Anchored at #about
@@ -27,26 +27,15 @@ export default function Hero() {
           <div className="hero-id">
             <div className="hero-bio">
               <p>
-                I&rsquo;m a product manager at a climate-tech unicorn, <b>Xpansiv</b> &mdash; backed by
-                Aramco, Bank of America, and Goldman Sachs. As a former UX designer, I care about
-                products that hold up under real constraints &mdash; where customer needs, business
-                goals, and technical reality each get a seat at the table.
+                I&rsquo;m a product manager at <b>Xpansiv</b>, a climate-tech unicorn backed by
+                Aramco, Bank of America, and Goldman Sachs, with a background in user experience
+                design. I own the hard trade-offs across customer needs, business outcomes, and
+                technical reality &mdash; from setting product strategy down to the details that ship.
               </p>
               <p>
-                My working principle is simple: every meaningful decision needs multiple stakeholders,
-                each bringing their own expertise &mdash; and the product manager&rsquo;s job is to make
-                sure none of those voices gets lost on the way to a decision.
-              </p>
-              <p>
-                What excites me about product management is working at both altitudes: strategizing
-                at the 10,000-foot level, then dropping in to sweat the pixels &mdash; all while
-                bringing real value to the business and building experiences that feel genuinely
-                delightful.
-              </p>
-              <p>
-                Outside of shipping, I build agents I actually use day to day, and I treat this site
-                as a working log of that craft. Off the clock, I&rsquo;m a runner and previously
-                competed in Olympic-style weightlifting &mdash; these days I just lift casually.
+                Outside of shipping at work, I build AI agents and tools I actually use day to day,
+                and I treat this site as a working log of that craft. Off the clock, I&rsquo;m a
+                runner and a former competitive Olympic-style weightlifter who now lifts casually.
               </p>
             </div>
           </div>
@@ -55,7 +44,7 @@ export default function Hero() {
             <dl className="hero-meta" data-decode="">
               <div className="hm-cell">
                 <dt>Now</dt>
-                <dd>Xpansiv — PM, Managed Solutions (Clean Transportation)</dd>
+                <dd>Xpansiv — PM, Managed Solutions</dd>
               </div>
               <div className="hm-cell">
                 <dt>Previously</dt>

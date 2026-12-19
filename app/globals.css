@@ -751,7 +751,7 @@ figcaption.flag::before { content: ""; width: 4px; height: 4px; border-radius: 5
 .hero-name { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; color: #fff; line-height: 1; }
 .hero-role { font-family: var(--font-mono); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.2em; color: rgba(252,255,255,0.82); }
 
-/* Bio — three-paragraph identity write-up. */
+/* Bio — two-paragraph identity write-up. */
 .hero-bio { margin: 0; display: flex; flex-direction: column; gap: 15px; max-width: 54ch; }
 .hero-bio p { margin: 0; font-size: 16px; line-height: 1.62; color: rgba(252,255,255,0.86); }
 .hero-bio b { color: #FCFFFF; font-weight: 600; }

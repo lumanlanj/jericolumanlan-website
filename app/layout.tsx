@@ -24,7 +24,7 @@ const jetbrainsMono = JetBrains_Mono({
 const TITLE = "Jerico Lumanlan — Product Manager";
 const DESCRIPTION =
   "Jerico Lumanlan is a Product Manager building products across sustainability, ecommerce, and customer experience.";
-const SITE_URL = "https://jericolumanlan.com";
+const SITE_URL = "https://heyjerico.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
