@@ -121,13 +121,13 @@ export default function Hero() {
               <span className="cs-fig">
                 <span data-count="85" data-suffix="%" data-decimals="0">85%</span>
               </span>
-              <span className="cs-cap">AI returns-prediction accuracy, lifted from 40%</span>
+              <span className="cs-cap">AI returns-prediction accuracy at Pitney Bowes, lifted from 40%</span>
             </div>
             <div className="cred-stat">
               <span className="cs-fig">
-                <span data-count="80" data-prefix="~" data-suffix="%" data-decimals="0">~80%</span>
+                <span data-count="88" data-suffix="%" data-decimals="0">88%</span>
               </span>
-              <span className="cs-cap">Compliance-reporting effort cut for multi-market ops</span>
+              <span className="cs-cap">Time cut from quarterly client reporting workflow at Xpansiv (4 hours to 30 minutes)</span>
             </div>
           </aside>
           </div>
