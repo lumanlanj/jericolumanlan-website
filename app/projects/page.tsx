@@ -6,7 +6,7 @@ export const revalidate = 0;
 export const metadata = {
   title: "Projects — Jerico Lumanlan",
   description:
-    "Agents and tools Jerico Lumanlan builds and uses day to day, including Carl, Competitive Analysis Agent, ClaudeBar, and SiteBar.",
+    "Agents and tools Jerico Lumanlan builds and uses day to day, including Competitive Analysis Agent, Carl, ClaudeBar, and SiteBar.",
   alternates: { canonical: "/projects" },
 };
 

@@ -120,10 +120,11 @@ body {
 
 /* ============================================================
    Selected Work — featured rows + interactive demos.
-   Two project rows carry a demo: Carl (iMessage thread, light
-   iPhone, on the RIGHT) and Mahta (product-analyst window, dark,
-   on the LEFT). Layout is a 2-col grid >=900px, stacked below.
-   Rendered by <CarlDemo /> and <MahtaDemo /> inside app/page.tsx.
+   Two project rows carry a demo: Competitive Analysis Agent
+   (product-analyst window, dark, on the LEFT) then Carl (iMessage
+   thread, light iPhone, on the RIGHT). Layout is a 2-col grid
+   >=900px, stacked below. Rendered by <MahtaDemo /> and
+   <CarlDemo /> inside app/page.tsx.
    ============================================================ */
 
 /* ---------- Featured row layout (shared) ---------- */
@@ -347,7 +348,7 @@ figcaption.flag::before { content: ""; width: 4px; height: 4px; border-radius: 5
 .work-cta:hover .cta-arrow { transform: translate(2px, -2px); }
 
 /* ============================================================
-   Menu-bar tools — compact Lab group under Carl / Mahta.
+   Menu-bar tools — compact Lab group under Competitive Analysis Agent / Carl.
    Hierarchy: featured demos stay full-weight; ClaudeBar + SiteBar
    share one subsection so a growing Lab stays scannable.
    ============================================================ */
