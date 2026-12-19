@@ -9,7 +9,7 @@ mobile-first design system.
 ## What's here
 
 - **Home** — an animated [three.js](https://threejs.org) hero over a short intro.
-- **Projects** — write-ups of what I'm building (Mahta, Carl, and more), sourced
+- **Projects** — write-ups of what I'm building (Competitive Analysis Agent, Carl, and more), sourced
   from Markdown in `content/projects/`.
 - **Writing** — my latest posts, pulled live from Medium and Substack via RSS.
 - **Log** — a running activity feed, including recent GitHub work via the
