@@ -223,6 +223,9 @@ body {
 .lights i { width: 10px; height: 10px; border-radius: 50%; }
 .l-r { background: #ff5f57; } .l-y { background: #febc2e; } .l-g { background: #28c840; }
 .mahta-bar .title { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-left: 2px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 420px) {
+  .mahta-bar .title { font-size: 9px; letter-spacing: 0.06em; }
+}
 
 .mahta-body { padding: 13px 14px 15px; display: flex; flex-direction: column; gap: 11px; }
 
@@ -322,22 +325,20 @@ figcaption.flag::before { content: ""; width: 4px; height: 4px; border-radius: 5
 .work-cta {
   align-self: flex-start;
   margin-top: 18px;
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 9px;
+  display: inline-block;
   max-width: 100%;
   padding: 10px 16px;
   border: 1px solid var(--color-hair);
   font-family: var(--font-mono);
   font-size: 11px;
+  line-height: 1.45;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--color-ink);
   text-decoration: none;
   transition: color .2s, border-color .2s, background .2s;
 }
-.work-cta .cta-arrow { transition: transform .2s; }
+.work-cta .cta-arrow { display: inline-block; margin-left: 9px; transition: transform .2s; }
 .work-cta:hover {
   color: var(--color-ink);
   border-color: var(--color-accent);
@@ -805,7 +806,11 @@ figcaption.flag::before { content: ""; width: 4px; height: 4px; border-radius: 5
 .cred-stat { display: grid; grid-template-columns: 128px 1fr; align-items: center; gap: 20px; padding: 20px 24px; border-top: 1px solid rgba(255,255,255,0.08); }
 .cred-stat:first-of-type { border-top: 0; }
 .cs-fig { font-size: 30px; font-weight: 600; letter-spacing: -0.035em; color: #fff; font-variant-numeric: tabular-nums; line-height: 1; }
-.cs-cap { min-width: 0; font-family: var(--font-mono); font-size: 10px; line-height: 1.55; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(252,255,255,0.8); }
+.cs-cap { min-width: 0; overflow-wrap: break-word; font-family: var(--font-mono); font-size: 10px; line-height: 1.55; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(252,255,255,0.8); }
+@media (max-width: 420px) {
+  .cred-stat { grid-template-columns: 1fr; gap: 8px; align-items: start; padding: 18px 18px; }
+  .cred-head { padding: 16px 18px; }
+}
 
 .hero-scroll-cue {
   position: absolute; bottom: 22px; left: 50%; transform: translate(-50%, 0); z-index: 3;
