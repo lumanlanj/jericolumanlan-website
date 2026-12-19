@@ -222,7 +222,7 @@ body {
 .lights { display: flex; gap: 6px; }
 .lights i { width: 10px; height: 10px; border-radius: 50%; }
 .l-r { background: #ff5f57; } .l-y { background: #febc2e; } .l-g { background: #28c840; }
-.mahta-bar .title { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-left: 2px; }
+.mahta-bar .title { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-left: 2px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .mahta-body { padding: 13px 14px 15px; display: flex; flex-direction: column; gap: 11px; }
 
@@ -324,7 +324,9 @@ figcaption.flag::before { content: ""; width: 4px; height: 4px; border-radius: 5
   margin-top: 18px;
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 9px;
+  max-width: 100%;
   padding: 10px 16px;
   border: 1px solid var(--color-hair);
   font-family: var(--font-mono);
@@ -775,8 +777,8 @@ figcaption.flag::before { content: ""; width: 4px; height: 4px; border-radius: 5
 .hero-bio p { margin: 0; font-size: 16px; line-height: 1.62; color: rgba(252,255,255,0.86); }
 .hero-bio b { color: #FCFFFF; font-weight: 600; }
 
-/* Spec list — Now / Previously / Based. */
-.hero-meta { margin: 30px 0 0; padding: 0; display: flex; flex-direction: column; max-width: 52ch; border: 0; }
+/* Spec list — Now / Previously / Based, sitting between the name/role and the bio. */
+.hero-meta { margin: 0 0 26px; padding: 0; display: flex; flex-direction: column; max-width: 52ch; border: 0; }
 /* Swapped rows: the value (dd) is the prominent white element on the left; the
    label (dt) is a small mono tag, right-aligned on the right. */
 .hm-cell { display: grid; grid-template-columns: 1fr auto; gap: 18px; padding: 13px 0; border-top: 1px solid rgba(255,255,255,0.12); align-items: baseline; }
@@ -803,7 +805,7 @@ figcaption.flag::before { content: ""; width: 4px; height: 4px; border-radius: 5
 .cred-stat { display: grid; grid-template-columns: 128px 1fr; align-items: center; gap: 20px; padding: 20px 24px; border-top: 1px solid rgba(255,255,255,0.08); }
 .cred-stat:first-of-type { border-top: 0; }
 .cs-fig { font-size: 30px; font-weight: 600; letter-spacing: -0.035em; color: #fff; font-variant-numeric: tabular-nums; line-height: 1; }
-.cs-cap { font-family: var(--font-mono); font-size: 10px; line-height: 1.55; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(252,255,255,0.8); }
+.cs-cap { min-width: 0; font-family: var(--font-mono); font-size: 10px; line-height: 1.55; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(252,255,255,0.8); }
 
 .hero-scroll-cue {
   position: absolute; bottom: 22px; left: 50%; transform: translate(-50%, 0); z-index: 3;
@@ -812,26 +814,26 @@ figcaption.flag::before { content: ""; width: 4px; height: 4px; border-radius: 5
 .hero-scroll-cue:hover { color: rgba(255,255,255,0.9); }
 @keyframes hero-bob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 7px); } }
 
-/* Desktop: two-column split — panel top-aligns with the first bio line.
-   Extra top padding keeps the name clear of the FIG callout. */
+/* Desktop: two-column split — left flows name/role → spec list → bio;
+   Impact sits in the right column, top-aligned with the spec list so the
+   name row stays open for the orb. Extra top padding keeps the name clear
+   of the FIG callout. */
 @media (min-width: 900px) {
   .hero-wrap { padding: 176px 40px 100px; }
   .hero-grid { grid-template-columns: 1.05fr 0.95fr; column-gap: 72px; row-gap: 0; }
   .hero-kicker { grid-column: 1; grid-row: 1; }
-  .hero-id { grid-column: 1; grid-row: 2; }
-  /* Right column: spec list (Now/Previously/Based) stacked above the impact box. */
-  .hero-aside { grid-column: 2; grid-row: 2; align-self: start; }
-  .hero-aside .hero-meta { margin-top: 0; }   /* top-align spec list with the first bio line */
-  .hero-aside .hero-cred { margin-top: 28px; } /* gap between spec list and impact box */
+  .hero-meta { grid-column: 1; grid-row: 2; }
+  .hero-id { grid-column: 1; grid-row: 3; }
+  .hero-aside { grid-column: 2; grid-row: 2 / span 2; align-self: start; }
   .hero-name { font-size: 30px; }
   .hero-bio p { font-size: 17px; }
   .cs-fig { font-size: 34px; }
 }
 @media (min-width: 1200px) { .hero-grid { column-gap: 96px; } }
 
-/* Stacked: orb stage on top, then bio and impact. The current hero is taller
-   than one screen, so a full-bleed orb would sit in the middle of the page
-   and disappear behind the copy. */
+/* Stacked: orb stage on top, then name/role, spec list, bio, and impact.
+   The current hero is taller than one screen, so a full-bleed orb would sit
+   in the middle of the page and disappear behind the copy. */
 @media (max-width: 899px) {
   .hero {
     display: flex; flex-direction: column; align-items: stretch;
@@ -883,7 +885,7 @@ section.block { border-top: 1px solid var(--color-border); padding: 80px 0; scro
 .ws-live { background: #D83995; }
 .ws-prog { background: rgba(216, 57, 149, 0.45); animation: ws-pulse 1.6s infinite; }
 @keyframes ws-pulse { 0% { box-shadow: 0 0 0 0 rgba(216,57,149,0.5); } 70% { box-shadow: 0 0 0 6px rgba(216,57,149,0); } 100% { box-shadow: 0 0 0 0 rgba(216,57,149,0); } }
-.work-title { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; color: var(--color-ink); display: flex; align-items: center; gap: 8px; margin: 0; }
+.work-title { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; color: var(--color-ink); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; min-width: 0; }
 .work-desc { font-size: 15px; line-height: 1.7; color: var(--color-bio); max-width: 62ch; margin: 0; }
 .work-highlights { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; max-width: 46ch; }
 .work-highlights li { position: relative; padding-left: 18px; font-size: 14px; line-height: 1.6; color: var(--color-bio); }

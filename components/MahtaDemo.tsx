@@ -130,7 +130,7 @@ export default function MahtaDemo() {
       <div className="mahta-win" ref={rootRef} data-phase="research">
         <div className="mahta-bar">
           <span className="lights"><i className="l-r"></i><i className="l-y"></i><i className="l-g"></i></span>
-          <span className="title">Mahta · Product Analyst</span>
+          <span className="title">Competitive Analysis Agent</span>
         </div>
         <div className="mahta-body">
           <div className="mq-bar">

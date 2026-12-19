@@ -5,12 +5,12 @@ import IcosahedronCanvas from "@/components/IcosahedronCanvas";
 
 /**
  * Split hero — identity + impact on the first screen (merges the old About bio
- * and Proof stats band). Left column: name/role, two-paragraph bio, and a
- * Now / Previously / Based spec list. Right column: a credibility panel of four
- * impact stats that count up on load. The signature WebGL orb is the interactive
- * background (drag to spin, double-click/tap to morph). A CSS radial gradient is
- * the fallback. Anchored at #about (the top-nav "About" link scrolls here).
- * Stacks to a single column — bio first, panel last — below 900px.
+ * and Proof stats band). Left column: name/role, Now / Previously / Based, then
+ * the two-paragraph bio. Right column: a credibility panel of four impact stats
+ * that count up on load. The signature WebGL orb is the interactive background
+ * (drag to spin, double-click/tap to morph). A CSS radial gradient is the
+ * fallback. Anchored at #about (the top-nav "About" link scrolls here).
+ * Stacks to a single column — name/role, spec list, bio, then panel — below 900px.
  */
 const DOMAINS = [
   { fig: "01", name: "Climate", desc: "Environmental markets & compliance" },
@@ -66,6 +66,21 @@ export default function Hero() {
             <span className="hero-role">Product Manager · AI · Revenue · Compliance</span>
           </p>
 
+          <dl className="hero-meta" data-decode="">
+            <div className="hm-cell">
+              <dt>Now</dt>
+              <dd>Xpansiv — PM, Managed Solutions</dd>
+            </div>
+            <div className="hm-cell">
+              <dt>Previously</dt>
+              <dd>Staples · Spotify · Pitney Bowes</dd>
+            </div>
+            <div className="hm-cell">
+              <dt>Based</dt>
+              <dd>Boston, Massachusetts</dd>
+            </div>
+          </dl>
+
           <div className="hero-id">
             <div className="hero-bio">
               <p>
@@ -83,21 +98,6 @@ export default function Hero() {
           </div>
 
           <div className="hero-aside">
-            <dl className="hero-meta" data-decode="">
-              <div className="hm-cell">
-                <dt>Now</dt>
-                <dd>Xpansiv — PM, Managed Solutions</dd>
-              </div>
-              <div className="hm-cell">
-                <dt>Previously</dt>
-                <dd>Staples · Spotify · Pitney Bowes</dd>
-              </div>
-              <div className="hm-cell">
-                <dt>Based</dt>
-                <dd>Boston, Massachusetts</dd>
-              </div>
-            </dl>
-
             <aside className="hero-cred" aria-label="Career impact by the numbers">
             <p className="cred-head">
               <span className="rule" aria-hidden="true" />
@@ -109,13 +109,13 @@ export default function Hero() {
               <span className="cs-fig">
                 <span data-count="5.8" data-prefix="$" data-suffix="M+" data-decimals="1">$5.8M+</span>
               </span>
-              <span className="cs-cap">Incremental revenue generated through experimentation &amp; journey design</span>
+              <span className="cs-cap">Incremental revenue from Buy It Again and Purchase History launches at Staples</span>
             </div>
             <div className="cred-stat">
               <span className="cs-fig">
                 <span data-count="1" data-prefix="~$" data-suffix="B" data-decimals="0">~$1B</span>
               </span>
-              <span className="cs-cap">Annual digital-commerce revenue influenced</span>
+              <span className="cs-cap">Annualized revenue across Staples&rsquo; AutoRestock, Lists, and Purchase History programs I owned</span>
             </div>
             <div className="cred-stat">
               <span className="cs-fig">

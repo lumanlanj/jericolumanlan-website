@@ -114,9 +114,9 @@ export default async function Home() {
               <div className="work-item work-item--featured work-item--mahta">
                 <div className="work-copy reveal">
                   <span className="work-status"><span className="ws-dot ws-prog" aria-hidden="true"></span>In progress · 2026</span>
-                  <h3 className="work-title">Mahta</h3>
-                  <p className="work-desc">An AI product analyst. Name a company and a flow — say, Amazon&rsquo;s Subscribe &amp; Save enrollment — and Mahta researches the program, drives a real browser through the experience step by step, and returns a two-layer report: a Market &amp; Strategy brief, then an annotated storyboard of the real journey with every point of friction, persuasion, and gating flagged on the exact screen where it happens. Hours of competitive teardown, in minutes.</p>
-                  <a className="work-cta" href="https://mahta.space" target="_blank" rel="noopener">Visit Mahta <span className="cta-arrow" aria-hidden="true">↗</span></a>
+                  <h3 className="work-title">Competitive Analysis Agent</h3>
+                  <p className="work-desc">AI competitive analysis agent for product managers — turns a company and a strategic question into live user experience captures, voice-of-market pros and cons, and actionable product moves.</p>
+                  <a className="work-cta" href="https://eyes-v1-jade.vercel.app" target="_blank" rel="noopener">Visit Competitive Analysis Agent <span className="cta-arrow" aria-hidden="true">↗</span></a>
                 </div>
                 <MahtaDemo />
               </div>
