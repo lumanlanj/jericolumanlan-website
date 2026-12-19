@@ -109,25 +109,25 @@ export default function Hero() {
               <span className="cs-fig">
                 <span data-count="5.8" data-prefix="$" data-suffix="M+" data-decimals="1">$5.8M+</span>
               </span>
-              <span className="cs-cap">Incremental revenue from Buy It Again and Purchase History launches at Staples</span>
+              <span className="cs-cap">Incremental revenue from Buy It Again and Purchase History launches at <b>Staples</b></span>
             </div>
             <div className="cred-stat">
               <span className="cs-fig">
                 <span data-count="1" data-prefix="~$" data-suffix="B" data-decimals="0">~$1B</span>
               </span>
-              <span className="cs-cap">Annualized revenue across Staples&rsquo; AutoRestock, Lists, and Purchase History programs I owned</span>
+              <span className="cs-cap">Annualized revenue across <b>Staples</b>&rsquo; AutoRestock, Lists, and Purchase History programs I owned</span>
             </div>
             <div className="cred-stat">
               <span className="cs-fig">
                 <span data-count="85" data-suffix="%" data-decimals="0">85%</span>
               </span>
-              <span className="cs-cap">AI returns-prediction accuracy at Pitney Bowes, lifted from 40%</span>
+              <span className="cs-cap">AI returns-prediction accuracy at <b>Pitney Bowes</b>, lifted from 40%</span>
             </div>
             <div className="cred-stat">
               <span className="cs-fig">
                 <span data-count="88" data-suffix="%" data-decimals="0">88%</span>
               </span>
-              <span className="cs-cap">Time cut from quarterly client reporting workflow at Xpansiv (4 hours to 30 minutes)</span>
+              <span className="cs-cap">Time cut from quarterly client reporting workflow at <b>Xpansiv</b> (4 hours to 30 minutes)</span>
             </div>
           </aside>
           </div>

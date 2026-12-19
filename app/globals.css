@@ -808,6 +808,7 @@ figcaption.flag::before { content: ""; width: 4px; height: 4px; border-radius: 5
 .cred-stat:first-of-type { border-top: 0; }
 .cs-fig { font-size: 30px; font-weight: 600; letter-spacing: -0.035em; color: #fff; font-variant-numeric: tabular-nums; line-height: 1; }
 .cs-cap { min-width: 0; overflow-wrap: break-word; font-family: var(--font-mono); font-size: 10px; line-height: 1.55; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(252,255,255,0.8); }
+.cs-cap b { color: #FCFFFF; font-weight: 700; }
 @media (max-width: 420px) {
   .cred-stat { grid-template-columns: 1fr; gap: 8px; align-items: start; padding: 18px 18px; }
   .cred-head { padding: 16px 18px; }
