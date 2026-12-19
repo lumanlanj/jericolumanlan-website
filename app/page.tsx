@@ -18,13 +18,13 @@ export const metadata = {
   alternates: { canonical: "/" },
 };
 
-// Person entity for branded search — helps Google connect jericolumanlan.com to
+// Person entity for branded search — helps Google connect heyjerico.com to
 // the off-site profiles (sameAs) and build a knowledge entity for the name.
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Jerico Lumanlan",
-  url: "https://jericolumanlan.com",
+  url: "https://heyjerico.com",
   jobTitle: "Product Manager",
   worksFor: { "@type": "Organization", name: "Xpansiv" },
   address: {

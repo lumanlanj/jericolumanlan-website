@@ -70,7 +70,7 @@ body {
    ============================================================ */
 .orb-hint {
   position: absolute;
-  top: 88px;
+  top: 92px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 3;
@@ -82,7 +82,7 @@ body {
   font-size: 9px;
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.72);
   white-space: nowrap;
   opacity: 0;
 }
@@ -108,7 +108,14 @@ body {
 }
 
 @media (max-width: 639px) {
-  .orb-hint { font-size: 8px; }
+  .orb-hint {
+    font-size: 8px;
+    white-space: normal;
+    justify-content: center;
+    max-width: calc(100% - 32px);
+    text-align: center;
+    flex-wrap: wrap;
+  }
 }
 
 /* ============================================================
@@ -707,32 +714,36 @@ figcaption.flag::before { content: ""; width: 4px; height: 4px; border-radius: 5
 /* ---------- Hero ---------- */
 .hero {
   position: relative; min-height: 100svh; width: 100%;
-  overflow: hidden; color: #FCFFFF;
+  overflow-x: hidden; overflow-y: visible; color: #FCFFFF;
   display: flex; align-items: center;
   background:
     radial-gradient(72% 78% at 64% 44%, rgba(216, 57, 149, 0.78) 0%, rgba(216, 57, 149, 0.34) 28%, transparent 60%),
     radial-gradient(100% 90% at 58% 40%, #0593C6 0%, #04789F 42%, #046A8F 100%);
 }
-#orb { position: absolute; inset: 0; touch-action: pan-y; cursor: grab; opacity: 0.5; z-index: 0; }
+#orb {
+  position: absolute; top: 0; left: 0; right: 0; height: 100svh; min-height: 560px;
+  touch-action: pan-y; cursor: grab; opacity: 0.92; z-index: 0;
+}
 #orb.is-dragging { cursor: grabbing; }
-#orb canvas { display: block; }
+#orb canvas { display: block; width: 100%; height: 100%; }
 
-/* Orb domain callout (technical-drawing annotation) */
+/* Orb domain callout (technical-drawing annotation). Anchored left so it
+   clears the right-aligned nav pill on the current layout. */
 .orb-callout {
-  position: absolute; top: 128px; right: max(24px, env(safe-area-inset-right));
+  position: absolute; top: 100px; left: max(24px, env(safe-area-inset-left));
   z-index: 4; pointer-events: none;
-  display: flex; flex-direction: column; align-items: flex-end; gap: 6px; text-align: right;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left;
 }
 .orb-callout .oc-rule { width: 42px; height: 1px; background: rgba(255,255,255,0.28); margin-bottom: 5px; }
 .orb-callout .oc-fig { font-family: var(--font-mono); font-size: 10px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.6); font-variant-numeric: tabular-nums; text-shadow: 0 1px 10px rgba(0,0,0,0.6); }
 .orb-callout .oc-name { font-size: 23px; font-weight: 600; letter-spacing: -0.01em; color: #fff; text-shadow: 0 1px 14px rgba(0,0,0,0.65); }
-.orb-callout .oc-desc { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.62); max-width: 24ch; line-height: 1.5; text-shadow: 0 1px 10px rgba(0,0,0,0.6); }
+.orb-callout .oc-desc { display: none; }
 .orb-callout.is-in .oc-name, .orb-callout.is-in .oc-desc { animation: oc-rise .55s cubic-bezier(0.22,1,0.36,1); }
 .orb-callout.is-in .oc-desc { animation-delay: .06s; }
 @keyframes oc-rise { from { transform: translateY(9px); } to { transform: none; } }
-@media (max-width: 767px), (max-height: 600px) {
-  /* Keep the callout pinned to the orb, which now sits below the nav. */
-  .orb-callout { top: calc(env(safe-area-inset-top, 0px) + 106px); }
+@media (max-width: 899px), (max-height: 600px) {
+  /* Keep the callout pinned to the orb stage, below the nav. */
+  .orb-callout { top: calc(env(safe-area-inset-top, 0px) + 78px); }
   .orb-callout .oc-name { font-size: 18px; }
   .orb-callout .oc-desc { display: none; }
 }
@@ -743,15 +754,23 @@ figcaption.flag::before { content: ""; width: 4px; height: 4px; border-radius: 5
     linear-gradient(to right, rgba(3, 62, 86, 0.72) 0%, rgba(3, 62, 86, 0.42) 36%, rgba(3, 62, 86, 0.1) 68%, transparent 88%);
 }
 
-.hero-wrap { position: relative; z-index: 2; width: 100%; margin: 0 auto; max-width: 1180px; padding: 128px 24px 92px; }
-.hero-grid { display: grid; grid-template-columns: 1fr; align-items: start; }
+.hero-wrap {
+  position: relative; z-index: 2; width: 100%; margin: 0 auto; max-width: 1180px;
+  padding: 128px max(24px, env(safe-area-inset-right)) 92px max(24px, env(safe-area-inset-left));
+  /* Empty wrap space passes through to the orb so drag / morph still work. */
+  pointer-events: none;
+}
+.hero-kicker, .hero-bio, .hero-meta, .hero-cred { pointer-events: auto; max-width: 100%; }
+.hero-scroll-cue { pointer-events: auto; }
+.hero-grid { display: grid; grid-template-columns: 1fr; align-items: start; min-width: 0; }
+.hero-grid > *, .hero-id, .hero-aside { min-width: 0; }
 
 /* Kicker — name (display) over role (mono). */
 .hero-kicker { margin: 0 0 26px; display: flex; flex-direction: column; gap: 9px; }
 .hero-name { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; color: #fff; line-height: 1; }
 .hero-role { font-family: var(--font-mono); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.2em; color: rgba(252,255,255,0.82); }
 
-/* Bio — three-paragraph identity write-up. */
+/* Bio — two-paragraph identity write-up. */
 .hero-bio { margin: 0; display: flex; flex-direction: column; gap: 15px; max-width: 54ch; }
 .hero-bio p { margin: 0; font-size: 16px; line-height: 1.62; color: rgba(252,255,255,0.86); }
 .hero-bio b { color: #FCFFFF; font-weight: 600; }
@@ -793,9 +812,10 @@ figcaption.flag::before { content: ""; width: 4px; height: 4px; border-radius: 5
 .hero-scroll-cue:hover { color: rgba(255,255,255,0.9); }
 @keyframes hero-bob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 7px); } }
 
-/* Desktop: two-column split — panel top-aligns with the first bio line. */
+/* Desktop: two-column split — panel top-aligns with the first bio line.
+   Extra top padding keeps the name clear of the FIG callout. */
 @media (min-width: 900px) {
-  .hero-wrap { padding: 120px 40px 100px; }
+  .hero-wrap { padding: 176px 40px 100px; }
   .hero-grid { grid-template-columns: 1.05fr 0.95fr; column-gap: 72px; row-gap: 0; }
   .hero-kicker { grid-column: 1; grid-row: 1; }
   .hero-id { grid-column: 1; grid-row: 2; }
@@ -809,14 +829,28 @@ figcaption.flag::before { content: ""; width: 4px; height: 4px; border-radius: 5
 }
 @media (min-width: 1200px) { .hero-grid { column-gap: 96px; } }
 
-/* Stacked: bio first, panel last. Dim the orb, swap the scrim to a vertical wash. */
+/* Stacked: orb stage on top, then bio and impact. The current hero is taller
+   than one screen, so a full-bleed orb would sit in the middle of the page
+   and disappear behind the copy. */
 @media (max-width: 899px) {
-  .hero-scrim {
-    background: linear-gradient(to bottom, rgba(3, 62, 86, 0.72) 0%, rgba(3, 62, 86, 0.28) 48%, rgba(3, 62, 86, 0.7) 100%);
+  .hero {
+    display: flex; flex-direction: column; align-items: stretch;
+    min-height: 100svh;
   }
-  #orb { opacity: 0.36; }
-  .hero-wrap { padding-top: 116px; }
+  #orb {
+    position: relative; inset: auto; width: 100%;
+    height: 42svh; min-height: 240px; opacity: 1;
+    margin-top: calc(env(safe-area-inset-top, 0px) + 72px);
+  }
+  .hero-scrim { display: none; }
+  .orb-hint { top: calc(env(safe-area-inset-top, 0px) + 42svh + 36px); }
+  .hero-wrap { padding: 20px max(24px, env(safe-area-inset-right)) 72px max(24px, env(safe-area-inset-left)); pointer-events: auto; }
   .hero-cred { margin-top: 34px; }
+  .hero-scroll-cue { display: none; }
+}
+@media (max-width: 899px) and (max-height: 600px) {
+  #orb { height: 46svh; min-height: 168px; margin-top: calc(env(safe-area-inset-top, 0px) + 64px); }
+  .orb-hint { display: none; }
 }
 
 /* ---------- Sections ---------- */
