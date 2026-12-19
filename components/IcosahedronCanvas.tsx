@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
 /**
- * Particle-solid hero: thousands of glowing red particles scattered across the
+ * Particle-solid hero: thousands of glowing particles scattered across the
  * faces of a regular solid, shaded by their flat face normals so the facets
  * read. Additive blending makes the silhouette glow.
  *
@@ -474,6 +474,7 @@ export default function IcosahedronCanvas({
     const onPointerDown = (e: PointerEvent) => {
       if (e.button !== undefined && e.button !== 0) return;
       dragging = true;
+      mount.classList.add("is-dragging");
       mount.style.cursor = "grabbing";
       lastPX = downX = e.clientX;
       lastPY = downY = e.clientY;
@@ -482,6 +483,7 @@ export default function IcosahedronCanvas({
 
     const endDrag = () => {
       dragging = false;
+      mount.classList.remove("is-dragging");
       mount.style.cursor = "";
     };
 

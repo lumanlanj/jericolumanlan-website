@@ -1,21 +1,63 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import IcosahedronCanvas from "@/components/IcosahedronCanvas";
 
 /**
  * Split hero — identity + impact on the first screen (merges the old About bio
  * and Proof stats band). Left column: name/role, two-paragraph bio, and a
  * Now / Previously / Based spec list. Right column: a credibility panel of four
- * impact stats that count up on load. The signature WebGL orb is dimmed to an
- * ambient background; a CSS radial gradient is the fallback. Anchored at #about
- * (the top-nav "About" link scrolls here). Stacks to a single column — bio
- * first, panel last — below 900px.
+ * impact stats that count up on load. The signature WebGL orb is the interactive
+ * background (drag to spin, double-click/tap to morph). A CSS radial gradient is
+ * the fallback. Anchored at #about (the top-nav "About" link scrolls here).
+ * Stacks to a single column — bio first, panel last — below 900px.
  */
+const DOMAINS = [
+  { fig: "01", name: "Climate", desc: "Environmental markets & compliance" },
+  { fig: "02", name: "Commerce", desc: "Marketplaces & subscriptions" },
+  { fig: "03", name: "AI", desc: "Agents & ML products" },
+] as const;
+
 export default function Hero() {
+  const [domain, setDomain] = useState(0);
+  const hintRef = useRef<HTMLDivElement>(null);
+  const d = DOMAINS[domain];
+
+  // One-shot interaction hint: slides in ~1.2s after load, then leaves.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = window.setTimeout(() => hintRef.current?.classList.add("is-playing"), 1200);
+    return () => clearTimeout(t);
+  }, []);
+
   return (
     <section className="hero" id="about">
-      <IcosahedronCanvas />
+      <IcosahedronCanvas onDomainChange={setDomain} />
+
+      {/* Orb interaction hint — slides down from under the nav, holds, then leaves once. */}
+      <div className="orb-hint" ref={hintRef} aria-hidden="true">
+        <span className="orb-hint-hand">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2 2 2 0 0 0-2-2 2 2 0 0 0-2 2v0a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8" />
+            <path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8a8 8 0 0 0 8 8h2a8 8 0 0 0 8-8v-1a2 2 0 0 0-2-2 2 2 0 0 0-2 2" />
+          </svg>
+        </span>
+        <span>Drag to rotate</span>
+        <span className="orb-hint-dot" />
+        <span>Double-click to shift</span>
+      </div>
 
       {/* Legibility scrim over the orb. */}
       <div className="hero-scrim" />
+
+      {/* Orb domain callout — technical-drawing annotation, tracks the orb. */}
+      <figure className="orb-callout is-in" aria-hidden="true">
+        <span className="oc-rule" />
+        <span className="oc-fig">FIG · {d.fig} / 03</span>
+        {/* Keyed by domain so the rise animation replays on every morph. */}
+        <span className="oc-name" key={`n${domain}`}>{d.name}</span>
+        <span className="oc-desc" key={`d${domain}`}>{d.desc}</span>
+      </figure>
 
       <div className="hero-wrap">
         <div className="hero-grid">
