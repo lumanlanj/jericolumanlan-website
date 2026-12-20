@@ -2,15 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import IcosahedronCanvas from "@/components/IcosahedronCanvas";
+import NowBuildingPanel from "@/components/NowBuildingPanel";
+import type { NowBuildingView } from "@/lib/nowBuilding";
 
 /**
  * Split hero — identity + impact on the first screen (merges the old About bio
  * and Proof stats band). Left column: name/role, Now / Previously / Based, then
- * the two-paragraph bio. Right column: a credibility panel of four impact stats
- * that count up on load. The signature WebGL orb is the interactive background
- * (drag to spin, double-click/tap to morph). A CSS radial gradient is the
- * fallback. Anchored at #about (the top-nav "About" link scrolls here).
- * Stacks to a single column — name/role, spec list, bio, then panel — below 900px.
+ * the two-paragraph bio. Right column: the Now building panel, then a credibility
+ * panel of four impact stats that count up on load. The signature WebGL orb is
+ * the interactive background (drag to spin, double-click/tap to morph). A CSS
+ * radial gradient is the fallback. Anchored at #about (the top-nav "About" link
+ * scrolls here). Stacks to a single column — name/role, spec list, bio, Now
+ * building, then Impact — below 900px.
  */
 const DOMAINS = [
   { fig: "01", name: "Climate", desc: "Environmental markets & compliance" },
@@ -18,7 +21,7 @@ const DOMAINS = [
   { fig: "03", name: "AI", desc: "Agents & ML products" },
 ] as const;
 
-export default function Hero() {
+export default function Hero({ nowBuilding }: { nowBuilding: NowBuildingView | null }) {
   const [domain, setDomain] = useState(0);
   const hintRef = useRef<HTMLDivElement>(null);
   const d = DOMAINS[domain];
@@ -98,6 +101,7 @@ export default function Hero() {
           </div>
 
           <div className="hero-aside">
+            {nowBuilding ? <NowBuildingPanel item={nowBuilding} /> : null}
             <aside className="hero-cred" aria-label="Career impact by the numbers">
             <p className="cred-head">
               <span className="rule" aria-hidden="true" />
