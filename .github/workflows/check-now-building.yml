@@ -1,0 +1,27 @@
+name: Check now-building copy
+
+on:
+  push:
+    paths:
+      - "content/now-building.json"
+      - "scripts/check-now-building.mjs"
+      - "package.json"
+      - ".github/workflows/check-now-building.yml"
+  pull_request:
+    paths:
+      - "content/now-building.json"
+      - "scripts/check-now-building.mjs"
+      - "package.json"
+      - ".github/workflows/check-now-building.yml"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      - run: npm ci
+      - run: npm run lint:now-building
