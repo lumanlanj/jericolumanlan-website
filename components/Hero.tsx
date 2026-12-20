@@ -2,15 +2,17 @@
 
 import { useEffect, useRef, useState } from "react";
 import IcosahedronCanvas from "@/components/IcosahedronCanvas";
+import NowBuildingPanel from "@/components/NowBuildingPanel";
+import type { NowBuildingView } from "@/lib/nowBuilding";
 
 /**
- * Split hero — identity + impact on the first screen (merges the old About bio
- * and Proof stats band). Left column: name/role, Now / Previously / Based, then
- * the two-paragraph bio. Right column: a credibility panel of four impact stats
- * that count up on load. The signature WebGL orb is the interactive background
- * (drag to spin, double-click/tap to morph). A CSS radial gradient is the
- * fallback. Anchored at #about (the top-nav "About" link scrolls here).
- * Stacks to a single column — name/role, spec list, bio, then panel — below 900px.
+ * Split hero — identity on the left, current work floating on the right.
+ * Left column restores the original stack: name/role, Now / Previously / Based,
+ * then the two-paragraph bio. The Now building panel is taken out of that
+ * column and floated in the top-right of the hero. The signature WebGL orb is
+ * the interactive background (drag to spin, double-click/tap to morph). A CSS
+ * radial gradient is the fallback. Anchored at #about. Below 900px the hero
+ * stacks: orb, name/role, spec list, bio, then the Now building panel.
  */
 const DOMAINS = [
   { fig: "01", name: "Climate", desc: "Environmental markets & compliance" },
@@ -18,7 +20,7 @@ const DOMAINS = [
   { fig: "03", name: "AI", desc: "Agents & ML products" },
 ] as const;
 
-export default function Hero() {
+export default function Hero({ nowBuilding }: { nowBuilding: NowBuildingView | null }) {
   const [domain, setDomain] = useState(0);
   const hintRef = useRef<HTMLDivElement>(null);
   const d = DOMAINS[domain];
@@ -61,78 +63,51 @@ export default function Hero() {
 
       <div className="hero-wrap">
         <div className="hero-grid">
-          <p className="hero-kicker">
-            <span className="hero-name">Jerico Lumanlan</span>
-            <span className="hero-role">Product Manager · AI · Revenue · Compliance</span>
-          </p>
-
-          <dl className="hero-meta" data-decode="">
-            <div className="hm-cell">
-              <dt>Now</dt>
-              <dd>Xpansiv — PM, Managed Solutions</dd>
-            </div>
-            <div className="hm-cell">
-              <dt>Previously</dt>
-              <dd>Staples · Spotify · Pitney Bowes</dd>
-            </div>
-            <div className="hm-cell">
-              <dt>Based</dt>
-              <dd>Boston, Massachusetts</dd>
-            </div>
-          </dl>
-
-          <div className="hero-id">
-            <div className="hero-bio">
-              <p>
-                I&rsquo;m a product manager at <b>Xpansiv</b>, a climate-tech unicorn backed by
-                Aramco, Bank of America, and Goldman Sachs, with a background in user experience
-                design. I own the hard trade-offs across customer needs, business outcomes, and
-                technical reality &mdash; from setting product strategy down to the details that ship.
-              </p>
-              <p>
-                Outside of shipping at work, I build AI agents and tools I actually use day to day,
-                and I treat this site as a working log of that craft. Off the clock, I&rsquo;m a
-                runner and a former competitive Olympic-style weightlifter who now lifts casually.
-              </p>
-            </div>
-          </div>
-
-          <div className="hero-aside">
-            <aside className="hero-cred" aria-label="Career impact by the numbers">
-            <p className="cred-head">
-              <span className="rule" aria-hidden="true" />
-              <span>
-                Impact <span className="accent">&mdash; climate tech &amp; e-commerce</span>
-              </span>
+          <div className="hero-main">
+            <p className="hero-kicker">
+              <span className="hero-name">Jerico Lumanlan</span>
+              <span className="hero-role">Product Manager · AI · Revenue · Compliance</span>
             </p>
-            <div className="cred-stat">
-              <span className="cs-fig">
-                <span data-count="5.8" data-prefix="$" data-suffix="M+" data-decimals="1">$5.8M+</span>
-              </span>
-              <span className="cs-cap">Incremental revenue from Buy It Again and Purchase History launches at <b>Staples</b></span>
+
+            <dl className="hero-meta" data-decode="">
+              <div className="hm-cell">
+                <dt>Now</dt>
+                <dd>Xpansiv — PM, Managed Solutions</dd>
+              </div>
+              <div className="hm-cell">
+                <dt>Previously</dt>
+                <dd>Staples · Spotify · Pitney Bowes</dd>
+              </div>
+              <div className="hm-cell">
+                <dt>Based</dt>
+                <dd>Boston, Massachusetts</dd>
+              </div>
+            </dl>
+
+            <div className="hero-id">
+              <div className="hero-bio">
+                <p>
+                  I&rsquo;m a product manager at <b>Xpansiv</b>, a climate-tech unicorn backed by
+                  Aramco, Bank of America, and Goldman Sachs, with a background in user experience
+                  design. I own the hard trade-offs across customer needs, business outcomes, and
+                  technical reality &mdash; from setting product strategy down to the details that ship.
+                </p>
+                <p>
+                  Outside of shipping at work, I build AI agents and tools I actually use day to day,
+                  and I treat this site as a working log of that craft. Off the clock, I&rsquo;m a
+                  runner and a former competitive Olympic-style weightlifter who now lifts casually.
+                </p>
+              </div>
             </div>
-            <div className="cred-stat">
-              <span className="cs-fig">
-                <span data-count="1" data-prefix="~$" data-suffix="B" data-decimals="0">~$1B</span>
-              </span>
-              <span className="cs-cap">Annualized revenue across <b>Staples</b>&rsquo; AutoRestock, Lists, and Purchase History programs I owned</span>
-            </div>
-            <div className="cred-stat">
-              <span className="cs-fig">
-                <span data-count="85" data-suffix="%" data-decimals="0">85%</span>
-              </span>
-              <span className="cs-cap">AI returns-prediction accuracy at <b>Pitney Bowes</b>, lifted from 40%</span>
-            </div>
-            <div className="cred-stat">
-              <span className="cs-fig">
-                <span data-count="88" data-suffix="%" data-decimals="0">88%</span>
-              </span>
-              <span className="cs-cap">Time cut from quarterly client reporting workflow at <b>Xpansiv</b> (4 hours to 30 minutes)</span>
-            </div>
-          </aside>
           </div>
         </div>
       </div>
+
+      {nowBuilding ? (
+        <div className="hero-float">
+          <NowBuildingPanel item={nowBuilding} />
+        </div>
+      ) : null}
 
       {/* Scroll cue — anchors to the next section. */}
       <a href="#writing" aria-label="Scroll to writing" className="hero-scroll-cue">

@@ -3,6 +3,7 @@ import { fetchSubstack } from "@/lib/substack";
 import { fetchGitHubEvents } from "@/lib/githubEvents";
 import { mergeWriting } from "@/lib/writing";
 import { buildTickerItems } from "@/lib/ticker";
+import { readNowBuilding } from "@/lib/nowBuilding";
 import Hero from "@/components/Hero";
 import ActivityTicker from "@/components/ActivityTicker";
 import CarlDemo from "@/components/CarlDemo";
@@ -42,10 +43,11 @@ const personJsonLd = {
 };
 
 export default async function Home() {
-  const [medium, substack, ghEvents] = await Promise.all([
+  const [medium, substack, ghEvents, nowBuilding] = await Promise.all([
     fetchMedium(),
     fetchSubstack(),
     fetchGitHubEvents(),
+    readNowBuilding(),
   ]);
   const recentWriting = mergeWriting(medium, substack).slice(0, 5);
 
@@ -60,8 +62,8 @@ export default async function Home() {
       />
       <ActivityTicker items={tickerItems} />
       <SectionIndex />
-      {/* HERO — identity + impact (merges About bio + Proof stats), anchored #about */}
-      <Hero />
+      {/* HERO — identity + Now building, anchored #about */}
+      <Hero nowBuilding={nowBuilding} />
 
       {/* WRITING */}
       <section className="block" id="writing">

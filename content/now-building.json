@@ -1,0 +1,12 @@
+{
+  "project": "Competitive Analysis Agent",
+  "liveName": "Eyes",
+  "status": "In progress",
+  "summary": "A research tool that walks product managers through a competitor's product and public reviews, then suggests product moves.",
+  "latestChange": "Placeholder. The public listing on this site was last rewritten on 19 December 2026. The latest product change itself has not been recorded in this file yet.",
+  "latestChangeIsPlaceholder": true,
+  "updatedAt": "2026-12-19T19:32:16Z",
+  "updatedAtLabel": "Public listing last rewritten",
+  "url": "https://eyes-v1-jade.vercel.app",
+  "urlLabel": "Open Eyes"
+}
