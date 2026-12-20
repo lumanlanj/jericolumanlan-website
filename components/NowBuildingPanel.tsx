@@ -8,12 +8,10 @@ export default function NowBuildingPanel({ item }: { item: NowBuildingView }) {
   const inProgress = /progress/i.test(item.status);
 
   return (
-    <aside className="hero-now" aria-label="Now building">
+    <aside className="hero-now" aria-label="Actively working on">
       <p className="now-head">
         <span className="rule" aria-hidden="true" />
-        <span>
-          Now building <span className="accent">&mdash; in public</span>
-        </span>
+        <span>Actively working on</span>
         <span className="now-live">
           <span className={`ws-dot ${inProgress ? "ws-prog" : "ws-live"}`} aria-hidden="true" />
           Current
@@ -22,8 +20,19 @@ export default function NowBuildingPanel({ item }: { item: NowBuildingView }) {
 
       <div className="now-body">
         <p className="now-status">
-          <span className={`ws-dot ${inProgress ? "ws-prog" : "ws-live"}`} aria-hidden="true" />
-          {item.status}
+          <span className="now-status-main">
+            <span className={`ws-dot ${inProgress ? "ws-prog" : "ws-live"}`} aria-hidden="true" />
+            {item.status}
+          </span>
+          <time dateTime={item.updatedAt} title={item.updatedAtLabel}>
+            {new Intl.DateTimeFormat("en-GB", {
+              day: "numeric",
+              month: "short",
+              year: "numeric",
+              timeZone: "UTC",
+            }).format(new Date(item.updatedAt))}
+            {item.updatedRelative ? ` · ${item.updatedRelative}` : ""}
+          </time>
         </p>
         <h2 className="now-title">{item.project}</h2>
         {item.liveName ? (
@@ -40,14 +49,6 @@ export default function NowBuildingPanel({ item }: { item: NowBuildingView }) {
           </p>
           <p className="now-change-copy">{item.latestChange}</p>
         </div>
-
-        <p className="now-updated">
-          <span className="now-kicker">{item.updatedAtLabel}</span>
-          <time dateTime={item.updatedAt}>
-            {item.updatedAtDisplay}
-            {item.updatedRelative ? ` · ${item.updatedRelative}` : ""}
-          </time>
-        </p>
 
         <div className="now-actions">
           {item.url ? (
