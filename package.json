@@ -4,10 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/check-now-building.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "lint:log": "node scripts/lint-log.mjs",
+    "lint:now-building": "node scripts/check-now-building.mjs",
     "og:gen": "node scripts/gen-og.mjs"
   },
   "dependencies": {

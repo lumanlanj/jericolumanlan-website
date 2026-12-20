@@ -3,10 +3,10 @@
   "liveName": "Eyes",
   "status": "In progress",
   "summary": "A research tool that walks product managers through a competitor's product and public reviews, then suggests product moves.",
-  "latestChange": "Placeholder. The public listing on this site was last rewritten on 19 December 2026. The latest product change itself has not been recorded in this file yet.",
-  "latestChangeIsPlaceholder": true,
-  "updatedAt": "2026-12-19T19:32:16Z",
-  "updatedAtLabel": "Public listing last rewritten",
+  "latestChange": "Improving how Eyes walks through a competitor's product step by step, and checking that every claim in its report matches the screenshots it captured.",
+  "latestChangeIsPlaceholder": false,
+  "updatedAt": "2026-12-20T22:00:00Z",
+  "updatedAtLabel": "Updated",
   "url": "https://eyes-v1-jade.vercel.app",
   "urlLabel": "Open Eyes"
 }
