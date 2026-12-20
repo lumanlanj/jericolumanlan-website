@@ -764,11 +764,12 @@ figcaption.flag::before { content: ""; width: 4px; height: 4px; border-radius: 5
   /* Empty wrap space passes through to the orb so drag / morph still work. */
   pointer-events: none;
 }
-.hero-kicker, .hero-bio, .hero-meta, .hero-cred, .hero-now { pointer-events: auto; max-width: 100%; }
+.hero-kicker, .hero-bio, .hero-meta, .hero-now { pointer-events: auto; max-width: 100%; }
 .hero-aside { display: flex; flex-direction: column; gap: 16px; }
 .hero-scroll-cue { pointer-events: auto; }
 .hero-grid { display: grid; grid-template-columns: 1fr; align-items: start; min-width: 0; }
-.hero-grid > *, .hero-id, .hero-aside { min-width: 0; }
+.hero-grid > *, .hero-main, .hero-id, .hero-aside { min-width: 0; }
+.hero-main { display: flex; flex-direction: column; }
 
 /* Kicker — name (display) over role (mono). */
 .hero-kicker { margin: 0 0 26px; display: flex; flex-direction: column; gap: 9px; }
@@ -780,8 +781,8 @@ figcaption.flag::before { content: ""; width: 4px; height: 4px; border-radius: 5
 .hero-bio p { margin: 0; font-size: 16px; line-height: 1.62; color: rgba(252,255,255,0.86); }
 .hero-bio b { color: #FCFFFF; font-weight: 600; }
 
-/* Spec list — Now / Previously / Based, sitting between the name/role and the bio. */
-.hero-meta { margin: 0 0 26px; padding: 0; display: flex; flex-direction: column; max-width: 52ch; border: 0; }
+/* Spec list — Now / Previously / Based, sitting directly above Now building. */
+.hero-meta { margin: 0; padding: 0; display: flex; flex-direction: column; max-width: 100%; border: 0; }
 /* Swapped rows: the value (dd) is the prominent white element on the left; the
    label (dt) is a small mono tag, right-aligned on the right. */
 .hm-cell { display: grid; grid-template-columns: 1fr auto; gap: 18px; padding: 13px 0; border-top: 1px solid rgba(255,255,255,0.12); align-items: baseline; }
@@ -800,21 +801,7 @@ figcaption.flag::before { content: ""; width: 4px; height: 4px; border-radius: 5
   .js .hero-meta[data-decode] dd { opacity: 1; }
 }
 
-/* Credibility panel — impact stats with count-up. */
-.hero-cred { border: 1px solid rgba(252,255,255,0.28); background: rgba(4, 100, 136, 0.78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-.cred-head { display: flex; align-items: center; gap: 13px; margin: 0; padding: 17px 24px; border-bottom: 1px solid var(--color-border); font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.16em; color: rgba(252,255,255,0.78); }
-.cred-head .rule { flex: 0 0 auto; width: 28px; height: 1px; background: var(--color-hair); }
-.cred-head .accent { color: #fff; }
-.cred-stat { display: grid; grid-template-columns: 128px 1fr; align-items: center; gap: 20px; padding: 20px 24px; border-top: 1px solid rgba(255,255,255,0.08); }
-.cred-stat:first-of-type { border-top: 0; }
-.cs-fig { font-size: 30px; font-weight: 600; letter-spacing: -0.035em; color: #fff; font-variant-numeric: tabular-nums; line-height: 1; }
-.cs-cap { min-width: 0; overflow-wrap: break-word; font-family: var(--font-mono); font-size: 10px; line-height: 1.55; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(252,255,255,0.8); }
-@media (max-width: 420px) {
-  .cred-stat { grid-template-columns: 1fr; gap: 8px; align-items: start; padding: 18px 18px; }
-  .cred-head { padding: 16px 18px; }
-}
-
-/* Now building — same glass panel language as Impact, kept compact so the
+/* Now building — glass panel under the spec list, kept compact so the
    top-right quadrant still leaves room for the orb and the floating nav. */
 .hero-now {
   border: 1px solid rgba(252,255,255,0.28);
@@ -900,24 +887,21 @@ figcaption.flag::before { content: ""; width: 4px; height: 4px; border-radius: 5
 .hero-scroll-cue:hover { color: rgba(255,255,255,0.9); }
 @keyframes hero-bob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 7px); } }
 
-/* Desktop: two-column split — left flows name/role → spec list → bio.
-   The right column starts at the top so Now building sits in the top-right
-   quadrant, with Impact stacked under it. Extra top padding keeps the name
-   clear of the FIG callout and the floating nav. */
+/* Desktop: two-column split — left flows name/role → bio.
+   The right column starts at the top: spec list, then Now building in the
+   place Impact used to occupy. Extra top padding keeps the name clear of
+   the FIG callout and the floating nav. */
 @media (min-width: 900px) {
   .hero-wrap { padding: 176px 40px 100px; }
   .hero-grid { grid-template-columns: 1.05fr 0.95fr; column-gap: 72px; row-gap: 0; }
-  .hero-kicker { grid-column: 1; grid-row: 1; }
-  .hero-meta { grid-column: 1; grid-row: 2; }
-  .hero-id { grid-column: 1; grid-row: 3; }
-  .hero-aside { grid-column: 2; grid-row: 1 / span 3; align-self: start; }
+  .hero-main { grid-column: 1; }
+  .hero-aside { grid-column: 2; align-self: start; }
   .hero-name { font-size: 30px; }
   .hero-bio p { font-size: 17px; }
-  .cs-fig { font-size: 34px; }
 }
 @media (min-width: 1200px) { .hero-grid { column-gap: 96px; } }
 
-/* Stacked: orb stage on top, then name/role, spec list, bio, and impact.
+/* Stacked: orb stage on top, then name/role, bio, spec list, and Now building.
    The current hero is taller than one screen, so a full-bleed orb would sit
    in the middle of the page and disappear behind the copy. */
 @media (max-width: 899px) {

@@ -4,9 +4,9 @@ import { useEffect } from "react";
 
 /**
  * Progressive-enhancement controller for the homepage: reveals `.reveal` blocks
- * on scroll, counts up `[data-count]` figures in the impact panel, and runs the
- * "mono decode" scramble on the hero spec-list values (`.hero-meta[data-decode]`
- * → the `<dd>` values). Mirrors the vanilla design prototype.
+ * on scroll, counts up any `[data-count]` figures, and runs the "mono decode"
+ * scramble on the hero spec-list values (`.hero-meta[data-decode]` → the `<dd>`
+ * values). Mirrors the vanilla design prototype.
  * Content is server-rendered visible (and with final stat/label values), so
  * no-JS / reduced-motion visitors lose nothing.
  */

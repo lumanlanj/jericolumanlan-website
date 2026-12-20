@@ -62,7 +62,7 @@ export default async function Home() {
       />
       <ActivityTicker items={tickerItems} />
       <SectionIndex />
-      {/* HERO — identity + impact (merges About bio + Proof stats), anchored #about */}
+      {/* HERO — identity + Now building, anchored #about */}
       <Hero nowBuilding={nowBuilding} />
 
       {/* WRITING */}

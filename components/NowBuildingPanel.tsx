@@ -1,7 +1,7 @@
 import type { NowBuildingView } from "@/lib/nowBuilding";
 
 /**
- * Live "building in public" card. Visual language matches the hero Impact
+ * Live "building in public" card. Visual language matches the old hero glass
  * panel: translucent blue field, hairline border, mono labels, pink status dot.
  */
 export default function NowBuildingPanel({ item }: { item: NowBuildingView }) {
