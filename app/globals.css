@@ -731,8 +731,8 @@ figcaption.flag::before { content: ""; width: 4px; height: 4px; border-radius: 5
 #orb.is-dragging { cursor: grabbing; }
 #orb canvas { display: block; width: 100%; height: 100%; }
 
-/* Orb domain callout (technical-drawing annotation). Anchored left so it
-   clears the right-aligned nav pill on the current layout. */
+/* Orb domain callout (technical-drawing annotation). Anchored left. On desktop
+   its top edge lines up with the centered nav. */
 .orb-callout {
   position: absolute; top: 100px; left: max(24px, env(safe-area-inset-left));
   z-index: 4; pointer-events: none;
@@ -897,6 +897,7 @@ figcaption.flag::before { content: ""; width: 4px; height: 4px; border-radius: 5
    top-right, with its top edge lined up with the centered nav. Extra top
    padding keeps the name clear of the FIG callout and the floating nav. */
 @media (min-width: 900px) {
+  .orb-callout { top: max(16px, env(safe-area-inset-top)); }
   .hero-wrap { padding: 176px 40px 100px; }
   .hero-grid { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
   .hero-name { font-size: 30px; }
