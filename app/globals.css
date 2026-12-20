@@ -70,7 +70,7 @@ body {
    ============================================================ */
 .orb-hint {
   position: absolute;
-  top: 92px;
+  top: 118px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 3;
@@ -665,7 +665,7 @@ figcaption.flag::before { content: ""; width: 4px; height: 4px; border-radius: 5
 /* ---------- Top nav (floating glass pill) ---------- */
 .topnav {
   position: fixed; top: var(--ticker-h); left: 0; right: 0; z-index: 50;
-  display: flex; justify-content: flex-end;
+  display: flex; justify-content: center;
   padding-top: max(16px, env(safe-area-inset-top));
   padding-left: 16px; padding-right: max(20px, env(safe-area-inset-right));
   pointer-events: none;
@@ -765,10 +765,9 @@ figcaption.flag::before { content: ""; width: 4px; height: 4px; border-radius: 5
   pointer-events: none;
 }
 .hero-kicker, .hero-bio, .hero-meta, .hero-now { pointer-events: auto; max-width: 100%; }
-.hero-aside { display: flex; flex-direction: column; gap: 16px; }
 .hero-scroll-cue { pointer-events: auto; }
 .hero-grid { display: grid; grid-template-columns: 1fr; align-items: start; min-width: 0; }
-.hero-grid > *, .hero-main, .hero-id, .hero-aside { min-width: 0; }
+.hero-grid > *, .hero-main, .hero-id { min-width: 0; }
 .hero-main { display: flex; flex-direction: column; }
 
 /* Kicker — name (display) over role (mono). */
@@ -781,8 +780,8 @@ figcaption.flag::before { content: ""; width: 4px; height: 4px; border-radius: 5
 .hero-bio p { margin: 0; font-size: 16px; line-height: 1.62; color: rgba(252,255,255,0.86); }
 .hero-bio b { color: #FCFFFF; font-weight: 600; }
 
-/* Spec list — Now / Previously / Based, sitting directly above Now building. */
-.hero-meta { margin: 0; padding: 0; display: flex; flex-direction: column; max-width: 100%; border: 0; }
+/* Spec list — Now / Previously / Based, sitting between the name/role and the bio. */
+.hero-meta { margin: 0 0 26px; padding: 0; display: flex; flex-direction: column; max-width: 52ch; border: 0; }
 /* Swapped rows: the value (dd) is the prominent white element on the left; the
    label (dt) is a small mono tag, right-aligned on the right. */
 .hm-cell { display: grid; grid-template-columns: 1fr auto; gap: 18px; padding: 13px 0; border-top: 1px solid rgba(255,255,255,0.12); align-items: baseline; }
@@ -801,13 +800,15 @@ figcaption.flag::before { content: ""; width: 4px; height: 4px; border-radius: 5
   .js .hero-meta[data-decode] dd { opacity: 1; }
 }
 
-/* Now building — glass panel under the spec list, kept compact so the
-   top-right quadrant still leaves room for the orb and the floating nav. */
+/* Now building — floating card. On desktop it is pinned to the top-right of
+   the hero, independent of the left identity column. */
+.hero-float { pointer-events: auto; }
 .hero-now {
   border: 1px solid rgba(252,255,255,0.28);
-  background: rgba(4, 100, 136, 0.78);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(4, 100, 136, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 18px 48px rgba(3, 40, 58, 0.38);
 }
 .now-head {
   display: flex; align-items: center; flex-wrap: wrap; gap: 10px 13px; margin: 0;
@@ -887,21 +888,28 @@ figcaption.flag::before { content: ""; width: 4px; height: 4px; border-radius: 5
 .hero-scroll-cue:hover { color: rgba(255,255,255,0.9); }
 @keyframes hero-bob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 7px); } }
 
-/* Desktop: two-column split — left flows name/role → bio.
-   The right column starts at the top: spec list, then Now building in the
-   place Impact used to occupy. Extra top padding keeps the name clear of
-   the FIG callout and the floating nav. */
+/* Desktop: identity stays in the left column. The Now building card floats
+   in the top-right, below the centered nav, over the orb. Extra top padding
+   keeps the name clear of the FIG callout and the floating nav. */
 @media (min-width: 900px) {
   .hero-wrap { padding: 176px 40px 100px; }
-  .hero-grid { grid-template-columns: 1.05fr 0.95fr; column-gap: 72px; row-gap: 0; }
-  .hero-main { grid-column: 1; }
-  .hero-aside { grid-column: 2; align-self: start; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
   .hero-name { font-size: 30px; }
   .hero-bio p { font-size: 17px; }
+  .hero-float {
+    position: absolute;
+    top: 118px;
+    right: max(28px, env(safe-area-inset-right));
+    z-index: 6;
+    width: min(400px, 36vw);
+  }
+}
+@media (min-width: 1320px) {
+  .hero-float { right: 64px; }
 }
 @media (min-width: 1200px) { .hero-grid { column-gap: 96px; } }
 
-/* Stacked: orb stage on top, then name/role, bio, spec list, and Now building.
+/* Stacked: orb stage on top, then name/role, spec list, bio, and Now building.
    The current hero is taller than one screen, so a full-bleed orb would sit
    in the middle of the page and disappear behind the copy. */
 @media (max-width: 899px) {
@@ -916,8 +924,10 @@ figcaption.flag::before { content: ""; width: 4px; height: 4px; border-radius: 5
   }
   .hero-scrim { display: none; }
   .orb-hint { top: calc(env(safe-area-inset-top, 0px) + 42svh + 36px); }
-  .hero-wrap { padding: 20px max(24px, env(safe-area-inset-right)) 72px max(24px, env(safe-area-inset-left)); pointer-events: auto; }
-  .hero-aside { margin-top: 34px; }
+  .hero-wrap { padding: 20px max(24px, env(safe-area-inset-right)) 28px max(24px, env(safe-area-inset-left)); pointer-events: auto; }
+  .hero-float {
+    padding: 0 max(24px, env(safe-area-inset-right)) 72px max(24px, env(safe-area-inset-left));
+  }
   .hero-scroll-cue { display: none; }
 }
 @media (max-width: 899px) and (max-height: 600px) {

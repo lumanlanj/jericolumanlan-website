@@ -6,13 +6,13 @@ import NowBuildingPanel from "@/components/NowBuildingPanel";
 import type { NowBuildingView } from "@/lib/nowBuilding";
 
 /**
- * Split hero — identity and current work on the first screen. Left column:
- * name/role, then the two-paragraph bio. Right column: Now / Previously / Based,
- * then the Now building panel. The signature WebGL orb is the interactive
- * background (drag to spin, double-click/tap to morph). A CSS radial gradient
- * is the fallback. Anchored at #about (the top-nav "About" link scrolls here).
- * Stacks to a single column — name/role, bio, spec list, then Now building —
- * below 900px.
+ * Split hero — identity on the left, current work floating on the right.
+ * Left column restores the original stack: name/role, Now / Previously / Based,
+ * then the two-paragraph bio. The Now building panel is taken out of that
+ * column and floated in the top-right of the hero. The signature WebGL orb is
+ * the interactive background (drag to spin, double-click/tap to morph). A CSS
+ * radial gradient is the fallback. Anchored at #about. Below 900px the hero
+ * stacks: orb, name/role, spec list, bio, then the Now building panel.
  */
 const DOMAINS = [
   { fig: "01", name: "Climate", desc: "Environmental markets & compliance" },
@@ -69,6 +69,21 @@ export default function Hero({ nowBuilding }: { nowBuilding: NowBuildingView | n
               <span className="hero-role">Product Manager · AI · Revenue · Compliance</span>
             </p>
 
+            <dl className="hero-meta" data-decode="">
+              <div className="hm-cell">
+                <dt>Now</dt>
+                <dd>Xpansiv — PM, Managed Solutions</dd>
+              </div>
+              <div className="hm-cell">
+                <dt>Previously</dt>
+                <dd>Staples · Spotify · Pitney Bowes</dd>
+              </div>
+              <div className="hm-cell">
+                <dt>Based</dt>
+                <dd>Boston, Massachusetts</dd>
+              </div>
+            </dl>
+
             <div className="hero-id">
               <div className="hero-bio">
                 <p>
@@ -85,26 +100,14 @@ export default function Hero({ nowBuilding }: { nowBuilding: NowBuildingView | n
               </div>
             </div>
           </div>
-
-          <div className="hero-aside">
-            <dl className="hero-meta" data-decode="">
-              <div className="hm-cell">
-                <dt>Now</dt>
-                <dd>Xpansiv — PM, Managed Solutions</dd>
-              </div>
-              <div className="hm-cell">
-                <dt>Previously</dt>
-                <dd>Staples · Spotify · Pitney Bowes</dd>
-              </div>
-              <div className="hm-cell">
-                <dt>Based</dt>
-                <dd>Boston, Massachusetts</dd>
-              </div>
-            </dl>
-            {nowBuilding ? <NowBuildingPanel item={nowBuilding} /> : null}
-          </div>
         </div>
       </div>
+
+      {nowBuilding ? (
+        <div className="hero-float">
+          <NowBuildingPanel item={nowBuilding} />
+        </div>
+      ) : null}
 
       {/* Scroll cue — anchors to the next section. */}
       <a href="#writing" aria-label="Scroll to writing" className="hero-scroll-cue">
